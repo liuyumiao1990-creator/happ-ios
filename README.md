@@ -1,23 +1,51 @@
-# Happ - Proxy Utility
+# happ-ios (sing-box-for-apple)
 
-| iOS                                                                        | Android                                                                                                | Desktop                                                                                                         |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| [App Store](https://apps.apple.com/us/app/happ-proxy-utility/id6504287215) | [Google Play](https://play.google.com/store/apps/details?id=com.happproxy)                             | Windows: [alpha](https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.win.x86.7z)           |
-| [Testflight](https://testflight.apple.com/join/XMls6Ckd)                   | [Download APK](https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk)           | macOS: [alpha](https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.x86.zip)          |
-|                                                                            | [Download Beta APK](https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ_beta.apk) | Linux: [alpha](https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.linux.x86.AppImage.zip) |
+The Happ iOS source code is not public, so this repository carries
+[SagerNet/sing-box-for-apple](https://github.com/SagerNet/sing-box-for-apple)
+(with its full history) as an open-source iOS proxy client supporting
+VLESS (Reality), VMess, Trojan, Shadowsocks and Socks.
 
-Happ is a mobile application designed for convenient proxy server management, powered by the robust Xray core. The app features an intuitive interface and a range of useful functions, making it an essential tool for managing connections.
+## Build and run in the iOS Simulator
 
-**Key features of Happ include:**
+The app links `Frameworks/Libbox`, which is built from the Go sources of
+[SagerNet/sing-box](https://github.com/SagerNet/sing-box) and is not committed.
 
-* Configuration of proxy servers based on flexible routing rules.
-* Support for multiple modern protocols, including:
-  * **VLESS (Reality)**
-  * **VMess**
-  * **Trojan**
-  * **Shadowsocks**
-  * **Socks**
+```bash
+git submodule update --init
+scripts/build_libbox.sh            # builds Frameworks/Libbox for the simulator
+scripts/run_simulator.sh           # builds SFI and launches it in a simulator
+```
 
-Happ ensures your network activity remains private by not collecting any data; your information remains solely on your device without being sent to external servers.
+Requirements: Xcode 27, Go 1.27.5.
 
-It's important to highlight that Happ does not provide VPN services for purchase. Users are responsible for acquiring or setting up their own servers. Users should also comply with applicable laws in their jurisdiction when utilizing the app.
+The iOS Simulator cannot run the Network Extension, so the VPN does not
+connect there; use a real device signed with your own Apple developer team.
+
+---
+
+# sing-box-for-apple
+
+Experimental iOS/macOS/tvOS client for sing-box, the universal proxy platform.
+
+## Documentation
+
+[SFI](https://sing-box.sagernet.org/en/docs/clients/apple/) | [SFM](https://sing-box.sagernet.org/en/docs/clients/apple/)
+
+## License
+
+```
+Copyright (C) 2022 by nekohasekai <contact-sagernet@sekai.icu>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <http://www.gnu.org/licenses/>.
+```
